@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las finanzas municipales en la era Javkin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #fbfbfa;
+    --surface: #ffffff;
+    --surface-2: #f2f3f5;
+    --ink: #14161a;
+    --ink-secondary: #474b54;
+    --ink-muted: #767b85;
+    --line: #e2e4e8;
+    --line-strong: #cdd0d6;
+    --blue: #0051fe;
+    --blue-soft: #e8eeff;
+    --gray-900: #1a1a1a;
+    --gray-700: #4a4a4a;
+    --gray-500: #6e6e6e;
+    --gray-400: #8c8c8c;
+    --shadow: 0 1px 2px rgba(20, 22, 26, 0.04), 0 8px 24px -12px rgba(20, 22, 26, 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1115;
+      --surface: #15171c;
+      --surface-2: #1c1f25;
+      --ink: #f1f2f4;
+      --ink-secondary: #c7cad1;
+      --ink-muted: #8b8f98;
+      --line: #2a2d34;
+      --line-strong: #383c45;
+      --blue: #4d84ff;
+      --blue-soft: #17223f;
+      --gray-900: #ededed;
+      --gray-700: #b8b8b8;
+      --gray-500: #8c8c8c;
+      --gray-400: #6a6a6a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1115;
+    --surface: #15171c;
+    --surface-2: #1c1f25;
+    --ink: #f1f2f4;
+    --ink-secondary: #c7cad1;
+    --ink-muted: #8b8f98;
+    --line: #2a2d34;
+    --line-strong: #383c45;
+    --blue: #4d84ff;
+    --blue-soft: #17223f;
+    --gray-900: #ededed;
+    --gray-700: #b8b8b8;
+    --gray-500: #8c8c8c;
+    --gray-400: #6a6a6a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Public Sans", "Segoe UI", -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0;
+    padding: 0 20px 96px;
+  }
+
+  ::selection { background: var(--blue-soft); color: var(--ink); }
+
+  a { color: var(--blue); }
+
+  .wrap {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  header.masthead {
+    padding-top: clamp(40px, 8vw, 76px);
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  article { padding-top: 6px; }
+
+  article p {
+    margin: 0 0 1.35em;
+    max-width: 65ch;
+    color: var(--ink);
+  }
+
+  h2.section {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin: 2.1em 0 0.75em;
+    padding-top: 0.3em;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h2.section:first-child { margin-top: 0; }
+
+  strong.num { font-variant-numeric: tabular-nums; }
+
+  figure.chart {
+    margin: 2.1em 0 2.4em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 22px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .chart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  figcaption.chart-title {
+    font-family: "Public Sans", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+
+  .chart-unit {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .chart-svg-wrap { position: relative; margin-top: 6px; }
+  svg.chart-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: "Public Sans", sans-serif; }
+
+  .axis-label { fill: var(--ink-muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  .zero-line { stroke: var(--line-strong); stroke-width: 1; }
+  .bar-shape { cursor: pointer; transition: opacity 0.1s ease; }
+  .bar-shape:hover { opacity: 0.78; }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding: 7px 10px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.08s ease;
+    z-index: 5;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip .t-name { color: var(--ink-muted); font-weight: 500; }
+  .tooltip .t-name.own-color { color: inherit; }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 4px;
+  }
+
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 5px 11px 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+  }
+  .legend-chip:hover { border-color: var(--ink-muted); }
+  .legend-chip.off { color: var(--ink-muted); opacity: 0.55; }
+  .legend-chip .swatch {
+    width: 15px; height: 3px; border-radius: 2px; flex: none;
+    background: currentColor;
+  }
+  .legend-chip.off .swatch { background: var(--line-strong); }
+  .legend-chip input {
+    position: absolute; opacity: 0; width: 1px; height: 1px;
+  }
+  .legend-chip:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  details.data-toggle { margin-top: 8px; }
+  details.data-toggle > summary {
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    list-style: none;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  details.data-toggle > summary::-webkit-details-marker { display: none; }
+  details.data-toggle > summary::before {
+    content: "▸";
+    font-size: 0.7rem;
+    transition: transform 0.12s ease;
+  }
+  details.data-toggle[open] > summary::before { transform: rotate(90deg); }
+  details.data-toggle > summary:hover { color: var(--ink); }
+
+  .data-table-wrap { overflow-x: auto; padding-bottom: 6px; }
+  table.data-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    margin-top: 4px;
+  }
+  table.data-table th, table.data-table td {
+    text-align: right;
+    padding: 5px 9px;
+    white-space: nowrap;
+  }
+  table.data-table th:first-child, table.data-table td:first-child {
+    text-align: left;
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+  }
+  table.data-table thead th {
+    color: var(--ink-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  table.data-table tbody tr:nth-child(even) td { background: var(--surface-2); }
+  table.data-table tbody tr:nth-child(even) td:first-child { background: var(--surface-2); }
+  table.data-table td.dim { color: var(--ink-muted); }
+  table.data-table td.missing { color: var(--ink-muted); font-style: italic; }
+
+  footer.colophon {
+    margin-top: 3.5em;
+    padding-top: 1.2em;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; padding: 0 14px 72px; }
+    figure.chart { padding: 16px 14px 10px; border-radius: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <h1 id="doc-title"></h1>
+  </header>
+  <article id="article"></article>
+  <footer class="colophon">Elaborado por Fermín Oyarzabal</footer>
+</div>
+
+<script>
+/* ---------------------------------------------------------------------
+   1) DATA — extraído literal de los gráficos nativos (chart1..6.xml)
+   embebidos en el .docx original. Los valores no fueron alterados.
+--------------------------------------------------------------------- */
+const CHARTS = {
+  chart1: {
+    type: "bar",
+    title: "Déficit como porcentaje de los recursos corrientes",
+    unit: "% de recursos corrientes",
+    format: "pct1",
+    categories: ["2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],
+    series: [{
+      name: "Resultado financiero / recursos corrientes",
+      color: "var(--blue)",
+      values: [-0.065591586329506874,-0.09414066195246118,-0.066631683295642147,-0.090636422199998845,-0.079146559287158677,-0.073808875728172671,-0.080172896842778715,-0.097391625737993925,-0.08613350316215071,-0.028649690595469433,-0.028489307283067491,-0.15263455392652722,-0.032563772002777581,-0.0020723752697700383]
+    }]
+  },
+  chart2: {
+    type: "bar",
+    title: "Deuda consolidada sobre recursos corrientes",
+    unit: "% de recursos corrientes",
+    format: "pct0",
+    categories: ["2019","2020","2021","2022","2023","2024","2025"],
+    series: [{
+      name: "Deuda consolidada / recursos corrientes",
+      color: "var(--blue)",
+      values: [0.19899000562442981,0.16921547626307365,0.10123673175633663,0.03611480167292886,0.092762689803587497,0.053925282505687178,0.043605418036702336]
+    }]
+  },
+  chart3: {
+    type: "line",
+    title: "Inversión pública sobre gasto total",
+    unit: "% del gasto total",
+    format: "pct2",
+    categories: ["2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],
+    series: [{
+      name: "Inversión / gasto total",
+      color: "var(--blue)",
+      values: [0.13052071395063727,0.18720784691910736,0.15785983201117748,0.12519594582981153,0.055554553863733196,0.047606953578128261,0.043040018755828906,0.068319208512988311,0.04077377449640042,0.059739810686611439,0.064302517954488242,0.077196185000672782,0.10174349977619952,0.12288686055479903,0.12157387417454769,0.083916406880070141,0.01978051048120252,0.039617653835694384,0.065168701551945041,0.073694426980285541,0.071189902821933243,0.10700764110001465]
+    }]
+  },
+  chart4: {
+    type: "line",
+    title: "Evolución del gasto público real",
+    unit: "variación % acumulada desde 2019",
+    format: "pct0",
+    categories: ["2019","2020","2021","2022","2023","2024","2025"],
+    filterable: true,
+    series: [
+      { name: "Rosario", color: "var(--blue)", dash: null, width: 3, primary: true,
+        values: [0,-0.22474037828540383,-0.18677587358506209,-0.15849954870214367,-0.1497765602871568,-0.22565384160131063,-0.14569461730652988] },
+      { name: "Sector Público Municipal", color: "var(--gray-900)", dash: null,
+        values: [0,-0.10860721243893523,0.017555905217597756,0.05951806181087882,0.072899342799600086,-0.10967862143256923,null] },
+      { name: "Sector Público Provincial", color: "var(--gray-700)", dash: "6,4",
+        values: [0,-0.075834255827598729,-0.025576652554045842,0.03123499174408817,0.06060297486484445,-0.10113375110156431,-0.053697973624899586] },
+      { name: "Estado Nacional", color: "var(--gray-500)", dash: "1,4",
+        values: [0,0.056161249215284093,0.051839446690228552,0.058793457893380863,0.0093550904769923449,-0.25447589101076973,-0.27018547094782563] },
+      { name: "Santa Fe (provincia)", color: "var(--gray-400)", dash: "9,3,1,3",
+        values: [0,-0.10655671313255233,-0.011893751524094331,0.043862194367010998,0.076130443670970438,-0.087435159236094351,-0.016998467740033218] }
+    ]
+  },
+  chart5: {
+    type: "line",
+    title: "Variación del gasto en personal desde 2019",
+    unit: "variación % acumulada",
+    format: "pct0",
+    categories: ["2019","2020","2021","2022","2023","2024","2025"],
+    series: [{
+      name: "Gasto en personal",
+      color: "var(--blue)",
+      values: [0,-0.10617999954991331,-0.096314155987494598,-0.07982389441720994,-0.078238322458309306,-0.17895388180886351,-0.16437719778204707]
+    }]
+  },
+  chart6: {
+    type: "bar",
+    title: "Stock de inversiones financieras de la Municipalidad de Rosario a fin de cada año",
+    unit: "millones de $ constantes de jun-26",
+    format: "int",
+    categories: ["2021","2022","2023","2024","2025"],
+    series: [{
+      name: "Stock de inversiones financieras",
+      color: "var(--blue)",
+      values: [1081.6086870529737,0,65693.929583172576,40613.027787342289,55322.442409187526]
+    }]
+  }
+};
+
+/* ---------------------------------------------------------------------
+   2) TEXTO — extraído literal (sin cambios) del .docx, con los gráficos
+   insertados en su posición original dentro del cuerpo del informe.
+--------------------------------------------------------------------- */
+const DOC_TITLE = "Las finanzas municipales en la era Javkin";
+
+const BODY = [
+  { p: "La Municipalidad de Rosario exhibió una mejora en sus cuentas durante 2025, sin duda alguna. El déficit financiero se achicó, la deuda pública también y la obra pública se sostuvo. No obstante, un dato de relevancia es que hoy tenemos una Municipalidad un 15% más chica en términos de gasto público que al momento de asunción del actual gobierno y queda la duda si el ajuste a nivel local no ha sido demasiado abrupto." },
+  { p: "Para comenzar hay que decir que durante el 2025 el déficit financiero fue de $1.803 millones. Si bien esta cifra luce elevada en términos absolutos, esto representa un 0,2% de los recursos corrientes, lo cual lo constituye en el mejor resultado en más de una década. Además, la situación es radicalmente opuesta si lo comparamos con el descalabro de 2023 cuando el rojo fue el más pronunciado del presente siglo, superando al 15% de los recursos." },
+  { chart: "chart1" },
+  { p: "Al mismo tiempo, la deuda municipal (de $38 mil millones) luce plenamente sostenible, cada vez pesa menos sobre el presupuesto local y lo propio ocurre con los intereses de la misma. Esto muestra que el gobierno municipal supo atacar un tema que durante la gestión de Fein se volvió problemático y que el proceso inflacionario también le dio una manito a la hora de licuar un poco la carga de la deuda." },
+  { chart: "chart2" },
+  { p: "Por último, la inversión en términos reales fue un 9% más en 2025 que la del último año de Fein y continúa ganando terreno dentro del presupuesto municipal, mostrando una cara muy diferente a la que supo tener, en especial hasta mitad del primer mandato. En ese entonces, el panorama heredado y la pandemia parecen haberse conjugado para evitar que el gobierno “haga pie” en materia de inversión." },
+  { chart: "chart3" },
+  { h2: "¿Y entonces? ¿Todo es color de rosa?" },
+  { p: "El punto más cuestionable quizás es que en el 2020 parece haberse tomado la decisión política de borrar un cuarto de la municipalidad de un plumazo y ajustando un 22% el gasto público, en términos reales, lo cual, al día de hoy todavía está lejos de ser revertido. Este ajuste parece haber sido muy severo, tanto, que la situación se asemejó mucho más a lo hecho por Milei a nivel nacional que a lo ocurrido en los demás municipios argentinos, en las provincias o incluso en la provincia de Santa Fe. Por ejemplo, en lo más profundo del ajuste durante 2024, provincias y municipio operaron con un gasto 10% inferior al de 2019 mientras que para Rosario y el Estado Nacional los recortes respecto de aquel año se movieron en el orden del 22% y 25% respectivamente. Para 2025, la Municipalidad todavía estaba un 15% por debajo del nivel de gasto de 2019 y por suerte, la situación por lo menos ha dejado de agravarse." },
+  { chart: "chart4" },
+  { h2: "¿De qué bolsillo salió el ajuste?" },
+  { p: "En líneas generales, puede estimarse el recorte en $200 mil millones a valores de hoy. La mitad de esa cifra salió de los sueldos de los trabajadores municipales. A su vez, otro 30% de la reducción en transferencias corrientes, un 10% por menores intereses de la deuda y el 10% restante de otros rubros." },
+  { p: "Respecto del gasto en personal, hay que decir que este sufrió dos grandes mazazos de una magnitud aproximada a los 10 puntos porcentuales tanto en 2020 como en 2024. Esto hace que hoy este gasto se encuentre prácticamente un 20% por debajo del nivel que tenía en 2019. Como la planta de personal está prácticamente intacta desde la asunción del intendente, es plausible suponer que la variable relevante para el ajuste fue el salario real." },
+  { chart: "chart5" },
+  { p: "En cuanto a las transferencias, fueron aquellas de carácter corriente para las empresas las que permiten explicar junto con el gasto en personal el 80% del recorte del gasto. Así, SUMAR, MOVI y el Ente de la Movilidad, recibieron un 46% menos en términos reales respecto de 2019. Además de las mencionadas, el proceso de recorte en transferencias corrientes parece haberse extendido a todos los entes municipales, excepto el LEM y el ETUR que han escapado al recorte." },
+  { p: "Por último, hay que remarcar que haber recibido la transferencia de títulos públicos producto del fallo de la CSJN es otro elemento que da aire a las cuentas municipales, permitiendo que a fines de 2025 la Municipalidad haya tenido en el banco fondos equivalentes a algo así como medio año de obra pública, lo cual sin duda otorga flexibilidad a la hora de gestionar el presupuesto público." },
+  { chart: "chart6" },
+  { p: "Dicho todo esto, las finanzas municipales lucen mucho más “sanas” que al momento de la asunción de Javkin. Queda para cada vecino hacer el juicio de valor respecto del impacto que ha tenido el ajuste sobre los servicios que el Estado Municipal brinda." },
+];
+</script>
+
+<script>
+/* ---------------------------------------------------------------------
+   3) FORMATEO
+--------------------------------------------------------------------- */
+function fmt(value, format) {
+  if (value === null || value === undefined) return "s/d";
+  if (Math.abs(value) < 1e-9) value = 0;
+  if (format === "pct0") return new Intl.NumberFormat("es-AR", { style: "percent", maximumFractionDigits: 0 }).format(value);
+  if (format === "pct1") return new Intl.NumberFormat("es-AR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+  if (format === "pct2") return new Intl.NumberFormat("es-AR", { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+  if (format === "int") return new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 }).format(Math.round(value));
+  return String(value);
+}
+
+function resolveColor(token) {
+  if (typeof token !== "string" || !token.startsWith("var(")) return token;
+  const name = token.slice(4, -1);
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+/* ---------------------------------------------------------------------
+   4) MOTOR DE GRÁFICOS SVG (sin librerías externas)
+--------------------------------------------------------------------- */
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+function niceMax(v) {
+  if (v <= 0) return 0.01;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  const n = v / p;
+  let step;
+  if (n <= 1) step = 1; else if (n <= 2) step = 2; else if (n <= 5) step = 5; else step = 10;
+  return step * p;
+}
+
+function niceStep(rough) {
+  const p = Math.pow(10, Math.floor(Math.log10(rough)));
+  const n = rough / p;
+  let step;
+  if (n <= 1) step = 1; else if (n <= 2) step = 2; else if (n <= 2.5) step = 2.5; else if (n <= 5) step = 5; else step = 10;
+  return step * p;
+}
+
+function buildScale(allValues, format) {
+  let dataMin = Math.min(0, ...allValues);
+  let dataMax = Math.max(0, ...allValues);
+  if (format === "int") {
+    const max = niceMax(dataMax) || 1;
+    const min = dataMin < 0 ? -niceMax(-dataMin) : 0;
+    return { min, max, ticks: [min, min + (max - min) / 2, max] };
+  }
+  const span = (dataMax - dataMin) || 0.05;
+  const step = niceStep(span / 4);
+  const min = Math.floor((dataMin - span * 0.08) / step) * step;
+  const max = Math.ceil((dataMax + span * 0.08) / step) * step;
+  const ticks = [];
+  for (let t = min; t <= max + step * 1e-6; t += step) ticks.push(Math.round(t / step) * step);
+  return { min, max, ticks };
+}
+
+function renderChart(container, def) {
+  const W = 640, H = def.type === "bar" && def.categories.length > 10 ? 300 : 280;
+  const marginLeft = def.format === "int" ? 52 : 34;
+  const marginRight = 8;
+  const marginTop = 14;
+  const rotateLabels = def.categories.length > 9;
+  const marginBottom = rotateLabels ? 40 : 26;
+  const plotW = W - marginLeft - marginRight;
+  const plotH = H - marginTop - marginBottom;
+
+  const state = { visible: def.series.map(() => true) };
+
+  const wrap = document.createElement("div");
+  wrap.className = "chart-svg-wrap";
+  container.appendChild(wrap);
+
+  const svg = svgEl("svg", { class: "chart-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": def.title });
+  wrap.appendChild(svg);
+
+  const tooltip = document.createElement("div");
+  tooltip.className = "tooltip";
+  wrap.appendChild(tooltip);
+
+  function activeSeries() { return def.series.filter((s, i) => state.visible[i]); }
+
+  function draw() {
+    svg.innerHTML = "";
+    const active = activeSeries();
+    const allVals = active.flatMap(s => s.values.filter(v => v !== null && v !== undefined));
+    const { min, max, ticks } = buildScale(allVals.length ? allVals : [0], def.format);
+    const yScale = v => marginTop + plotH - ((v - min) / (max - min)) * plotH;
+    const zeroY = yScale(0);
+
+    ticks.forEach(t => {
+      const y = yScale(t);
+      svg.appendChild(svgEl("line", { x1: marginLeft, x2: W - marginRight, y1: y, y2: y, stroke: "var(--line)", "stroke-width": Math.abs(t) < 1e-9 ? 0 : 1 }));
+      const label = svgEl("text", { x: marginLeft - 8, y: y + 3, "text-anchor": "end", class: "axis-label" });
+      label.textContent = fmt(t, def.format);
+      svg.appendChild(label);
+    });
+    // zero baseline emphasized
+    svg.appendChild(svgEl("line", { x1: marginLeft, x2: W - marginRight, y1: zeroY, y2: zeroY, class: "zero-line" }));
+
+    const n = def.categories.length;
+    const xBand = plotW / n;
+
+    // x-axis category labels
+    def.categories.forEach((cat, i) => {
+      const cx = marginLeft + xBand * i + xBand / 2;
+      const label = svgEl("text", { class: "axis-label", "text-anchor": rotateLabels ? "end" : "middle" });
+      label.textContent = cat;
+      if (rotateLabels) {
+        label.setAttribute("x", 0);
+        label.setAttribute("y", 0);
+        label.setAttribute("transform", `translate(${cx},${H - marginBottom + 14}) rotate(-42)`);
+      } else {
+        label.setAttribute("x", cx);
+        label.setAttribute("y", H - marginBottom + 16);
+      }
+      svg.appendChild(label);
+    });
+
+    if (def.type === "bar") {
+      const s = active[0];
+      const barW = Math.min(xBand * 0.56, 34);
+      s.values.forEach((v, i) => {
+        const cx = marginLeft + xBand * i + xBand / 2;
+        const y0 = yScale(0), y1 = yScale(v);
+        const y = Math.min(y0, y1), h = Math.max(1, Math.abs(y1 - y0));
+        const rect = svgEl("rect", {
+          x: cx - barW / 2, y, width: barW, height: h, rx: 2.5,
+          fill: resolveColor(s.color), class: "bar-shape",
+          "data-i": i,
+        });
+        rect.addEventListener("mouseenter", () => showTip(rect, `${def.categories[i]}`, `${s.name}: <strong>${fmt(v, def.format)}</strong>`));
+        rect.addEventListener("mousemove", (e) => moveTip(e));
+        rect.addEventListener("mouseleave", hideTip);
+        svg.appendChild(rect);
+      });
+    } else {
+      // line chart(s)
+      active.forEach((s) => {
+        const pts = s.values.map((v, i) => v === null || v === undefined ? null : [marginLeft + xBand * i + xBand / 2, yScale(v)]);
+        // draw in contiguous segments (gaps on null)
+        let seg = [];
+        const segments = [];
+        pts.forEach(pt => { if (pt) seg.push(pt); else { if (seg.length) segments.push(seg); seg = []; } });
+        if (seg.length) segments.push(seg);
+        segments.forEach(segment => {
+          const d = segment.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ");
+          const path = svgEl("path", {
+            d, fill: "none", stroke: resolveColor(s.color),
+            "stroke-width": s.width || 2, "stroke-linecap": "round", "stroke-linejoin": "round",
+          });
+          if (s.dash) path.setAttribute("stroke-dasharray", s.dash);
+          svg.appendChild(path);
+        });
+        pts.forEach((pt, i) => {
+          if (!pt) return;
+          const dot = svgEl("circle", { cx: pt[0], cy: pt[1], r: 9, fill: "transparent" });
+          dot.addEventListener("mouseenter", () => showTip(dot, def.categories[i], `<span class="t-name">${s.name}:</span> <strong>${fmt(s.values[i], def.format)}</strong>`));
+          dot.addEventListener("mousemove", moveTip);
+          dot.addEventListener("mouseleave", hideTip);
+          svg.appendChild(dot);
+          const visDot = svgEl("circle", { cx: pt[0], cy: pt[1], r: 2.6, fill: resolveColor(s.color) });
+          visDot.style.pointerEvents = "none";
+          svg.appendChild(visDot);
+        });
+      });
+    }
+
+    function showTip(el, title, html) {
+      const rect = el.getBoundingClientRect();
+      const wrapRect = wrap.getBoundingClientRect();
+      tooltip.innerHTML = `<div>${title}</div><div>${html}</div>`;
+      tooltip.style.left = (rect.left + rect.width / 2 - wrapRect.left) + "px";
+      tooltip.style.top = (rect.top - wrapRect.top - 8) + "px";
+      tooltip.classList.add("show");
+    }
+    function moveTip() {}
+    function hideTip() { tooltip.classList.remove("show"); }
+  }
+
+  draw();
+
+  // legend / filters (only for multi-series charts)
+  if (def.series.length > 1) {
+    const legend = document.createElement("div");
+    legend.className = "legend-row";
+    def.series.forEach((s, i) => {
+      const id = `f_${def.title.replace(/\W+/g, "")}_${i}`;
+      const chip = document.createElement("label");
+      chip.className = "legend-chip";
+      const dashAttr = s.dash ? ` stroke-dasharray="${s.dash}"` : "";
+      const swatchSvg = `<svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><line x1="0" y1="4" x2="16" y2="4" stroke="${resolveColor(s.color)}" stroke-width="${def.type === 'bar' ? 8 : (s.width || 2)}"${dashAttr} stroke-linecap="round"/></svg>`;
+      chip.innerHTML = `<input type="checkbox" id="${id}" checked>${swatchSvg}<span class="lbl" style="color:var(--ink-secondary)">${s.name}</span>`;
+      const input = chip.querySelector("input");
+      input.addEventListener("change", () => {
+        state.visible[i] = input.checked;
+        chip.classList.toggle("off", !input.checked);
+        draw();
+      });
+      legend.appendChild(chip);
+    });
+    container.appendChild(legend);
+  }
+
+  // data table (accesibilidad / verificación)
+  const details = document.createElement("details");
+  details.className = "data-toggle";
+  const summary = document.createElement("summary");
+  summary.textContent = "Ver datos";
+  details.appendChild(summary);
+  const tblWrap = document.createElement("div");
+  tblWrap.className = "data-table-wrap";
+  const table = document.createElement("table");
+  table.className = "data-table";
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  headRow.appendChild(document.createElement("th"));
+  def.categories.forEach(c => { const th = document.createElement("th"); th.textContent = c; headRow.appendChild(th); });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+  const tbody = document.createElement("tbody");
+  def.series.forEach(s => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("td");
+    th.textContent = s.name;
+    tr.appendChild(th);
+    def.categories.forEach((_, i) => {
+      const td = document.createElement("td");
+      const v = s.values[i];
+      if (v === null || v === undefined) { td.textContent = "s/d"; td.className = "missing"; }
+      else td.textContent = fmt(v, def.format);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  tblWrap.appendChild(table);
+  details.appendChild(tblWrap);
+  container.appendChild(details);
+
+  window.addEventListener("resize", () => {});
+}
+
+/* ---------------------------------------------------------------------
+   5) ENSAMBLADO DEL ARTÍCULO
+--------------------------------------------------------------------- */
+document.getElementById("doc-title").textContent = DOC_TITLE;
+const articleEl = document.getElementById("article");
+
+BODY.forEach(item => {
+  if (item.h2 !== undefined) {
+    const h = document.createElement("h2");
+    h.className = "section";
+    h.textContent = item.h2;
+    articleEl.appendChild(h);
+  } else if (item.p !== undefined) {
+    if (item.p.trim() === "") return;
+    const p = document.createElement("p");
+    p.textContent = item.p;
+    articleEl.appendChild(p);
+  } else if (item.chart !== undefined) {
+    const def = CHARTS[item.chart];
+    const fig = document.createElement("figure");
+    fig.className = "chart";
+    const head = document.createElement("div");
+    head.className = "chart-head";
+    const cap = document.createElement("figcaption");
+    cap.className = "chart-title";
+    cap.textContent = def.title;
+    const unit = document.createElement("span");
+    unit.className = "chart-unit";
+    unit.textContent = def.unit;
+    head.appendChild(cap);
+    head.appendChild(unit);
+    fig.appendChild(head);
+    articleEl.appendChild(fig);
+    renderChart(fig, def);
+  }
+});
+</script>
+</body>
+</html>
